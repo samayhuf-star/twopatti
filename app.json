@@ -62,7 +62,13 @@
           "backgroundColor": "#1A1D22"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
