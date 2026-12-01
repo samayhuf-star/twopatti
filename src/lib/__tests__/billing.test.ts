@@ -106,7 +106,7 @@ describe('OneSignal app id', () => {
     expect(resolveOneSignalAppId('  ', '  PENDING  ')).toBe('');
   });
   test('the env id wins over config extra', () => {
-    expect(resolveOneSignalAppId(real, 'PENDING')).toBe(real);
+    expect(resolveOneSignalAppId('d989f8ac-72ea-454a-9bdc-15b3a2a7c559', 'PENDING')).toBe('d989f8ac-72ea-454a-9bdc-15b3a2a7c559');
     expect(resolveOneSignalAppId(undefined, real)).toBe(real);
   });
 });

@@ -44,7 +44,7 @@ Support: https://samayhuf-star.github.io/app-legal/2patti/support.html
 **What’s New (version 1.0.0):**
 First release. Play Centre or Imaginary against computer opponents, using virtual chips only.
 
-**App Privacy (nutrition labels):** No account, no advertising, and no crash reporter. Chip balance, the age confirmation, and settings stay in on-device storage. Optional reminders use OneSignal only after the player opts in, and this build does not initialize that SDK until an app id is configured.
+**App Privacy (nutrition labels):** No account, no advertising, and no crash reporter. Chip balance, the age confirmation, and settings stay in on-device storage. Optional reminders use OneSignal only after the player opts in. The SDK starts with consent required and does not collect data before that choice.
 
 **Age rating answers to enter in App Store Connect**
 - Simulated gambling: Frequent. The card game is the app.

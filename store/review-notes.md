@@ -36,7 +36,7 @@ The Pro screen and Settings contain Privacy Policy and Terms of Use. Settings al
 
 ## Data and services
 
-Chips, the age confirmation, onboarding answers, and settings are stored only on the device. Deleting the app removes them. Gameplay does not contact a server. Opening Privacy, Terms, or Support uses the browser. There is no advertising. An optional daily reminder can use OneSignal, and only after the player opts in. This build does not initialize OneSignal unless `EXPO_PUBLIC_ONESIGNAL_APP_ID` is set to a real app id. The placeholder `PENDING` leaves push off. Support email: samayhuf@gmail.com.
+Chips, the age confirmation, onboarding answers, and settings are stored only on the device. Deleting the app removes them. Gameplay does not contact a server. Opening Privacy, Terms, or Support uses the browser. There is no advertising. An optional daily reminder uses OneSignal. The SDK starts with consent required and does not send or collect anything until the player opts in on the setup screen or in Settings. Support email: samayhuf@gmail.com.
 
 ## Contact for this review
 

@@ -26,7 +26,7 @@ three-card hand wins the pot. Virtual chips only: no cash value, no cash-out, an
 - Motion: deal animation, card flip on see, centre reveal, pot pulse, winner banner with crown
   and confetti, +10% Blind Win toast, haptics. System Reduce Motion skips movement and confetti.
 
-2 Patti Pro is optional and closable. After setup, non-Pro players see Weekly ($2.99), Monthly ($5.99), and Yearly ($29.99) plans, each with a 7-day free trial, plus Lifetime ($39.99). Live prices come from the App Store through RevenueCat; those amounts are the fallback. Pro adds room lighting and advanced stats. It does not sell chips. Silver, Gold, and Diamond stay playable without paying. Push uses OneSignal and stays off until `EXPO_PUBLIC_ONESIGNAL_APP_ID` (or `extra.oneSignalAppId`) is a real app id rather than `PENDING`.
+2 Patti Pro is optional and closable. After setup, non-Pro players see Weekly ($2.99), Monthly ($5.99), and Yearly ($29.99) plans, each with a 7-day free trial, plus Lifetime ($39.99). Live prices come from the App Store through RevenueCat; those amounts are the fallback. Pro adds room lighting and advanced stats. It does not sell chips. Silver, Gold, and Diamond stay playable without paying. Push uses OneSignal. The app id is set in `extra.oneSignalAppId` and in the production `EXPO_PUBLIC_ONESIGNAL_APP_ID`. A missing id or the placeholder `PENDING` still leaves push off, and a reminder is sent only after the player opts in.
 
 Not in this build: online play, login, server wallet, chip shop, side show, leaderboard,
 table extras, camera angles, sound clips, turn timers, hand history.
