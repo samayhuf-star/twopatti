@@ -33,13 +33,14 @@ import {
 import { BOT_PROFILES, CARD_RATIO, ROOM_BG, ROOM_BG_ASPECT, TABLE_IMG, TABLE_TOP_FRAC } from '../lib/art';
 import { CHIP_DISCLAIMER } from '../lib/config';
 import { feel } from '../lib/feel';
+import { usePro } from '../lib/pro';
+import { DIFFICULTY_LEVELS, SPEED_FACTOR, themeOverlay } from '../lib/profile';
 import { useStore } from '../lib/store';
 import { lastActions, suitsDecided, winnerTitle } from '../lib/tableText';
 import { colors, fonts, formatChips } from '../theme';
 
 const HUMAN = 'you';
 const DEAL_STEP = 90;
-const BOT_LEVELS: BotLevel[] = ['tight', 'loose', 'medium', 'easy'];
 
 /** Seat anchors as fractions of the felt, clockwise from the local player at the bottom (v4 layout). */
 const LAYOUT: Record<4 | 5, { x: number; y: number }[]> = {
@@ -85,6 +86,9 @@ export default function Table() {
   const mode: Mode = params.mode === 'centre' ? 'centre' : 'imaginary';
   const seatCount: 4 | 5 = params.seats === '4' ? 4 : 5;
   const store = useStore();
+  const { isPro } = usePro();
+  const speed = SPEED_FACTOR[store.profile.speed] ?? 1;
+  const botLevels: BotLevel[] = DIFFICULTY_LEVELS[store.profile.difficulty] ?? DIFFICULTY_LEVELS.balanced;
   const tier = useMemo(() => TIERS.find(t => t.id === params.tier) ?? SILVER, [params.tier]);
   const config = useMemo(() => tableConfig(mode, tier), [mode, tier]);
 
@@ -131,11 +135,11 @@ export default function Table() {
     const p = game.players[game.turn];
     if (!p.isBot) return;
     const humanOut = game.players[0].folded;
-    const wait = humanOut ? 380 : 650 + Math.random() * 450;
+    const wait = (humanOut ? 380 : 650 + Math.random() * 450) * speed;
     const id = setTimeout(() => {
       setGame(g => {
         if (g.phase !== 'betting' || g.turn !== game.turn) return g;
-        const level = BOT_LEVELS[(g.turn - 1) % BOT_LEVELS.length];
+        const level = botLevels[(g.turn - 1) % botLevels.length];
         try {
           return act(g, chooseBotAction(g, level, Math.random));
         } catch {
@@ -144,7 +148,7 @@ export default function Table() {
       });
     }, wait);
     return () => clearTimeout(id);
-  }, [game, dealing]);
+  }, [game, dealing, speed, botLevels]);
 
   const lastLogLen = useRef(0);
   useEffect(() => {
@@ -241,6 +245,7 @@ export default function Table() {
   return (
     <View style={styles.root}>
       <Image source={ROOM_BG} style={{ position: 'absolute', top: 0, left: (win.width - bgW) / 2, width: bgW, height: bgH }} contentFit="cover" />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: themeOverlay(store.theme, isPro) }]} pointerEvents="none" />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right', 'bottom']}>
         <View style={styles.top}>
           <PressableScale onPress={leave} accessibilityLabel="Leave table">

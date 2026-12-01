@@ -10,6 +10,8 @@ import { Mode, TIERS } from '../engine';
 import { AGE_NOTICE, CHIP_DISCLAIMER } from '../lib/config';
 import { nextDaily } from '../lib/daily';
 import { feel } from '../lib/feel';
+import { usePro } from '../lib/pro';
+import { greeting, themeOverlay } from '../lib/profile';
 import { useStore } from '../lib/store';
 import { ROOM_BG } from '../lib/art';
 import { colors, fonts, formatChips } from '../theme';
@@ -35,8 +37,11 @@ function Segment<T extends string | number>({ options, value, onChange }: { opti
 
 export default function Lobby() {
   const store = useStore();
-  const [mode, setMode] = useState<Mode>('centre');
-  const [seats, setSeats] = useState<4 | 5>(5);
+  const { isPro } = usePro();
+  const profile = store.profile;
+  const [mode, setMode] = useState<Mode>(profile.mode);
+  const [seats, setSeats] = useState<4 | 5>(profile.seats);
+  const [showNewTip, setShowNewTip] = useState(profile.experience === 'new' && store.handsPlayed === 0);
   const [toast, setToast] = useState<string | null>(null);
   const [showTip, setShowTip] = useState(false);
   const daily = nextDaily(store.lastDaily);
@@ -50,6 +55,7 @@ export default function Lobby() {
     <View style={styles.root}>
       <Image source={ROOM_BG} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" blurRadius={14} />
       <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(14,16,20,0.55)' }]} />
+      <View style={[StyleSheet.absoluteFill, { backgroundColor: themeOverlay(store.theme, isPro) }]} pointerEvents="none" />
       <SafeAreaView style={{ flex: 1 }} edges={['top', 'left', 'right']}>
         <View style={styles.top}>
           <View style={styles.balance} accessibilityLabel={`Balance ${formatChips(store.balance)} chips`}>
@@ -57,6 +63,11 @@ export default function Lobby() {
             <Text style={styles.balanceText}>{formatChips(store.balance)}</Text>
           </View>
           <View style={{ flexDirection: 'row', gap: 8 }}>
+            <PressableScale onPress={() => router.push('/stats')} accessibilityLabel="Stats">
+              <View style={styles.iconBtn}>
+                <Ionicons name="stats-chart-outline" size={20} color={colors.ink} />
+              </View>
+            </PressableScale>
             <PressableScale onPress={() => router.push('/tutorial')} accessibilityLabel="Tutorial">
               <View style={styles.iconBtn}>
                 <Ionicons name="school-outline" size={20} color={colors.ink} />
@@ -78,6 +89,17 @@ export default function Lobby() {
         <ScrollView contentContainerStyle={styles.scroll}>
           <Text style={styles.word}>2 PATTI</Text>
           <Text style={styles.sub}>Premium Card Table</Text>
+          <Text style={styles.greet}>{greeting(profile.nickname)}</Text>
+
+          {showNewTip && (
+            <View style={styles.tooltip}>
+              <Text style={styles.tooltipText}>New to 2 Patti? The two-minute tutorial walks you through a hand.</Text>
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                <Button label="OPEN TUTORIAL" tone="green" style={{ flex: 2 }} onPress={() => router.push('/tutorial')} />
+                <Button label="LATER" tone="dark" style={{ flex: 1 }} onPress={() => setShowNewTip(false)} />
+              </View>
+            </View>
+          )}
 
           <PressableScale
             disabled={!daily.available}
@@ -146,8 +168,10 @@ export default function Lobby() {
           <View style={styles.grid}>
             {TIERS.filter(t => OPEN_TIERS.has(t.id)).map(t => {
               const canSit = store.balance >= t.minToSit;
+              const mine = t.id === profile.startTier;
               return (
-                <View key={t.id} style={styles.tier}>
+                <View key={t.id} style={[styles.tier, mine && styles.tierMine]}>
+                  {mine && <Text style={styles.mineTag}>YOUR TABLE</Text>}
                   <Text style={styles.tierName}>{t.name.toUpperCase()}</Text>
                   <Text style={styles.tierAnte}>ANTE {t.ante >= 1000 ? `${t.ante / 1000}K` : t.ante}</Text>
                   <Text style={styles.tierMin}>Min {formatChips(t.minToSit)}</Text>
@@ -188,6 +212,9 @@ const styles = StyleSheet.create({
   scroll: { padding: 16, gap: 14, paddingBottom: 40 },
   word: { fontFamily: fonts.black, fontSize: 48, color: colors.ink, textAlign: 'center', letterSpacing: 3, marginTop: 4 },
   sub: { fontFamily: fonts.medium, fontSize: 13, color: colors.goldSoft, textAlign: 'center', letterSpacing: 1.5, marginTop: -6, marginBottom: 4 },
+  greet: { fontFamily: fonts.semibold, fontSize: 16, color: colors.ink, textAlign: 'center', marginTop: -6 },
+  tierMine: { borderColor: colors.goldSoft, borderWidth: 2 },
+  mineTag: { fontFamily: fonts.bold, fontSize: 10, color: colors.black, backgroundColor: colors.goldSoft, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, marginBottom: 6, overflow: 'hidden' },
   daily: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: 'rgba(14,16,20,0.9)', borderRadius: 14, paddingVertical: 12, borderWidth: 1, borderColor: colors.goldDark },
   dailyText: { fontFamily: fonts.bold, fontSize: 14, color: colors.ink, letterSpacing: 0.6 },
   segment: { flexDirection: 'row', backgroundColor: 'rgba(14,16,20,0.9)', borderRadius: 14, padding: 4, borderWidth: 1, borderColor: colors.panelBorder, gap: 4 },

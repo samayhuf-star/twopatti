@@ -62,7 +62,14 @@
           "backgroundColor": "#1A1D22"
         }
       ],
-      "expo-web-browser"
+      "expo-web-browser",
+      [
+        "onesignal-expo-plugin",
+        {
+          "mode": "production",
+          "disableLocation": true
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
@@ -71,7 +78,8 @@
       "router": {},
       "eas": {
         "projectId": "bcce52bb-dff1-4435-b073-77166fda70c2"
-      }
+      },
+      "oneSignalAppId": "PENDING"
     },
     "owner": "krosz"
   }

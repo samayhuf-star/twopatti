@@ -22,12 +22,14 @@ three-card hand wins the pot. Virtual chips only: no cash value, no cash-out, an
 - +10% Blind Win house bonus for a still-blind winner (never taken from the pot).
 - Local wallet only (AsyncStorage): 25,000 starting chips, daily bonus (2,000 up to 5,000 on a
   7-day streak).
-- 17+ age gate on first launch. Rules screen. Settings with a vibration toggle and legal links.
+- 17+ age gate, then a short setup (nickname, table preferences, optional daily reminder). Rules screen. Settings with sound, vibration, room lighting, and legal links.
 - Motion: deal animation, card flip on see, centre reveal, pot pulse, winner banner with crown
   and confetti, +10% Blind Win toast, haptics. System Reduce Motion skips movement and confetti.
 
-Not in this build: online play, login, server wallet, in-app purchase (deferred to 1.1), side show, leaderboard,
-table extras, camera angles, sound and music, turn timers, hand history.
+2 Patti Pro is optional and closable. After setup, non-Pro players see Weekly ($2.99), Monthly ($5.99), and Yearly ($29.99) plans, each with a 7-day free trial, plus Lifetime ($39.99). Live prices come from the App Store through RevenueCat; those amounts are the fallback. Pro adds room lighting and advanced stats. It does not sell chips. Silver, Gold, and Diamond stay playable without paying. Push uses OneSignal and stays off until `EXPO_PUBLIC_ONESIGNAL_APP_ID` (or `extra.oneSignalAppId`) is a real app id rather than `PENDING`.
+
+Not in this build: online play, login, server wallet, chip shop, side show, leaderboard,
+table extras, camera angles, sound clips, turn timers, hand history.
 
 ## Project layout
 
@@ -38,9 +40,9 @@ src/engine/        Pure TypeScript rules engine (no React or Expo imports)
   game.ts          Table config, tiers, betting state machine, show, Blind Win
   bot.ts           Easy and Medium computer players (own cards only)
   __tests__/       Jest unit tests
-src/app/           Expo Router screens: age gate, lobby, table, rules, settings
+src/app/           Expo Router screens: age gate, onboarding, paywall, lobby, table, rules, settings, stats
 src/components/    Cards, seats, chips, winner banner, buttons
-src/lib/           Local wallet store, daily bonus, haptics, config
+src/lib/           Local wallet store, Pro/RevenueCat, OneSignal, daily bonus, haptics, config
 ```
 
 The imaginary rule is one switch in the engine: `TableConfig.imaginaryCompletion`

@@ -1,9 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { unlockedAchievements } from './achievements';
 import { STARTING_CHIPS } from './config';
 import { nextDaily } from './daily';
 import { setHapticsEnabled } from './feel';
-import { unlockedAchievements } from './achievements';
+import { Profile, PROFILE_DEFAULTS, RoomTheme } from './profile';
+import { setSoundEnabled } from './sound';
+
+export type { Difficulty, Experience, Profile, RoomTheme, Speed } from './profile';
 
 const KEY = 'twopatti.wallet.v1';
 
@@ -19,6 +23,13 @@ interface Saved {
   currentStreak: number;
   bestStreak: number;
   achievements: string[];
+  /** First-launch onboarding answers. */
+  onboarded: boolean;
+  profile: Profile;
+  /** Pro room lighting. 'classic' is free. */
+  theme: RoomTheme;
+  /** The post-onboarding Pro screen has been closed or skipped. */
+  paywallSeen: boolean;
 }
 
 const initial: Saved = {
@@ -33,6 +44,10 @@ const initial: Saved = {
   currentStreak: 0,
   bestStreak: 0,
   achievements: [],
+  onboarded: false,
+  profile: PROFILE_DEFAULTS,
+  theme: 'classic',
+  paywallSeen: false,
 };
 
 interface Store extends Saved {
@@ -44,6 +59,10 @@ interface Store extends Saved {
   countHand: () => void;
   recordWin: (pot: number, blind: boolean) => void;
   recordLoss: () => void;
+  finishOnboarding: (p: Profile) => void;
+  markPaywallSeen: () => void;
+  updateProfile: (p: Partial<Profile>) => void;
+  setTheme: (t: RoomTheme) => void;
 }
 
 const Ctx = createContext<Store | null>(null);
@@ -57,8 +76,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       .then(raw => {
         if (raw) {
           const parsed = JSON.parse(raw) as Partial<Saved>;
-          const s = { ...initial, ...parsed } as Saved;
+          const s = { ...initial, ...parsed, profile: { ...PROFILE_DEFAULTS, ...(parsed.profile ?? {}) } } as Saved;
           setHapticsEnabled(s.haptics);
+          setSoundEnabled(s.profile.sound);
           setState(s);
         }
       })
@@ -101,9 +121,35 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setState(s => ({ ...s, currentStreak: 0 }));
   }, []);
 
+  const finishOnboarding = useCallback((p: Profile) => {
+    setHapticsEnabled(p.haptics);
+    setSoundEnabled(p.sound);
+    setState(s => ({ ...s, onboarded: true, profile: p, haptics: p.haptics }));
+  }, []);
+  const updateProfile = useCallback((p: Partial<Profile>) => {
+    if (p.sound !== undefined) setSoundEnabled(p.sound);
+    setState(s => ({ ...s, profile: { ...s.profile, ...p } }));
+  }, []);
+  const setTheme = useCallback((t: RoomTheme) => setState(s => ({ ...s, theme: t })), []);
+  const markPaywallSeen = useCallback(() => setState(s => (s.paywallSeen ? s : { ...s, paywallSeen: true })), []);
+
   const value = useMemo<Store>(
-    () => ({ ...state, ready, confirmAge, setBalance, claimDaily, setHaptics, countHand, recordWin, recordLoss }),
-    [state, ready, confirmAge, setBalance, claimDaily, setHaptics, countHand, recordWin, recordLoss],
+    () => ({
+      ...state,
+      ready,
+      confirmAge,
+      setBalance,
+      claimDaily,
+      setHaptics,
+      countHand,
+      recordWin,
+      recordLoss,
+      finishOnboarding,
+      updateProfile,
+      setTheme,
+      markPaywallSeen,
+    }),
+    [state, ready, confirmAge, setBalance, claimDaily, setHaptics, countHand, recordWin, recordLoss, finishOnboarding, updateProfile, setTheme, markPaywallSeen],
   );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

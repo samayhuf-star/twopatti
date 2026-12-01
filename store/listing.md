@@ -1,6 +1,6 @@
 # 2 Patti – Store Listing
 
-Paste these fields into App Store Connect for version 1.0.0 (build 3). This version is free. Do not create a trial, a lifetime product, or any other in-app purchase. In-app purchase is deferred to 1.1.
+Paste these fields into App Store Connect for version 1.0.0 (build 3). The download is free. Optional Pro plans are Weekly, Monthly, and Yearly, each with a 7-day free trial, and Lifetime as a one-time purchase. Pro does not sell chips.
 
 **Name:** 2 Patti
 **Subtitle (30 characters):** Two-card social card game
@@ -33,6 +33,7 @@ FEATURES
 - Blind and seen betting, fold, and show
 - A local chip wallet and a daily bonus of virtual chips
 - A 17+ age gate before the first hand
+- Optional Pro for room lighting and advanced stats. The tables stay playable without it
 
 No account is required. Chips and settings stay on this device.
 
@@ -43,7 +44,7 @@ Support: https://samayhuf-star.github.io/app-legal/2patti/support.html
 **What’s New (version 1.0.0):**
 First release. Play Centre or Imaginary against computer opponents, using virtual chips only.
 
-**App Privacy (nutrition labels):** Data Not Collected. The binary has no account, no analytics, no advertising, and no crash reporter. Chip balance, the age confirmation, and settings stay in on-device storage.
+**App Privacy (nutrition labels):** No account, no advertising, and no crash reporter. Chip balance, the age confirmation, and settings stay in on-device storage. Optional reminders use OneSignal only after the player opts in, and this build does not initialize that SDK until an app id is configured.
 
 **Age rating answers to enter in App Store Connect**
 - Simulated gambling: Frequent. The card game is the app.

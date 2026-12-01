@@ -29,8 +29,14 @@ const SOURCES: Record<SoundName, number | null> = {
   fold: null,
 };
 
+let soundOn = true;
+/** Follows the player's Sound choice from onboarding and Settings. */
+export function setSoundEnabled(on: boolean) {
+  soundOn = on;
+}
+
 export async function playSound(name: SoundName) {
-  if (!Audio) return;
+  if (!Audio || !soundOn) return;
   try {
     const src = SOURCES[name];
     if (!src) return;
