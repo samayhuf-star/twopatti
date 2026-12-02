@@ -25,6 +25,7 @@ export default function AgeGate() {
               <Text style={styles.h}>Sorry, 2 Patti is for ages 17 and up</Text>
               <Text style={styles.p}>You must be 17 or older to play. Please close the app.</Text>
               {Platform.OS === 'android' && <Button label="CLOSE" tone="dark" onPress={() => BackHandler.exitApp()} />}
+              {Platform.OS === 'ios' && <Button label="BACK" tone="dark" onPress={() => setUnder(false)} testID="age-back" />}
             </>
           ) : (
             <>

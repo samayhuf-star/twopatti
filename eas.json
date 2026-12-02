@@ -15,6 +15,9 @@
       }
     },
     "production": {
+      "env": {
+        "EXPO_PUBLIC_ONESIGNAL_APP_ID": "d989f8ac-72ea-454a-9bdc-15b3a2a7c559"
+      },
       "autoIncrement": false,
       "android": {
         "buildType": "app-bundle"
