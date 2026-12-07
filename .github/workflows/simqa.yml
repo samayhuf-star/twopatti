@@ -1,0 +1,91 @@
+# 2 Patti simulator QA on a free GitHub-hosted Mac. No store upload.
+# Expo SDK 58 needs Xcode 26.4 or newer. macos-15 images stop at Xcode 26.3,
+# so this job uses macos-26 and selects an Xcode that meets that bar.
+name: 2 Patti simulator QA
+
+on:
+  push:
+    branches:
+      - 'simqa/**'
+  workflow_dispatch:
+
+jobs:
+  capture:
+    runs-on: macos-26
+    timeout-minutes: 120
+    env:
+      EXPO_PUBLIC_ONESIGNAL_APP_ID: d989f8ac-72ea-454a-9bdc-15b3a2a7c559
+      EXPO_NO_TELEMETRY: "1"
+      CI: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          if [ -d /Applications/Xcode_26.6.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.6.app
+          elif [ -d /Applications/Xcode_26.4.1.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.4.1.app
+          elif [ -d /Applications/Xcode_26.4.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.4.app
+          else
+            echo "No Xcode 26.4+ found"
+            ls /Applications | grep -i xcode || true
+            exit 1
+          fi
+          xcodebuild -version
+          xcrun simctl list devices available
+
+      - name: Use UTC
+        run: sudo systemsetup -settimezone GMT || sudo ln -sfn /usr/share/zoneinfo/UTC /etc/localtime
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install JavaScript dependencies
+        run: npm ci
+
+      - name: Prebuild the iOS project
+        run: npx expo prebuild -p ios --non-interactive
+
+      - name: Build for the simulator
+        run: |
+          set -euo pipefail
+          cd ios
+          WS="$(ls -d *.xcworkspace | head -1)"
+          echo "Workspace $WS"
+          xcodebuild -workspace "$WS" -list
+          xcodebuild \
+            -workspace "$WS" \
+            -scheme "$(ls -d *.xcodeproj | head -1 | sed s/.xcodeproj//)" \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$GITHUB_WORKSPACE/ios-build" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Capture screenshots
+        run: |
+          set -euo pipefail
+          APP="$(find "$GITHUB_WORKSPACE/ios-build/Build/Products" -type d -name '*.app' -not -path '*/PlugIns/*' | head -1)"
+          if [ -z "$APP" ]; then
+            echo "app was not produced"
+            find "$GITHUB_WORKSPACE/ios-build/Build/Products" -maxdepth 3 -type d -name '*.app' || true
+            exit 1
+          fi
+          echo "App: $APP"
+          npx jest --ci 2>&1 | tail -30 > "$GITHUB_WORKSPACE/jest.txt" || true
+          scripts/simqa.sh "$APP"; mkdir -p simqa-out; cp "$GITHUB_WORKSPACE/jest.txt" simqa-out/ || true
+
+      - name: Upload QA output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: twopatti-simqa
+          path: simqa-out
+          if-no-files-found: error
