@@ -3,12 +3,12 @@ import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
+import { ScrollView, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PressableScale } from '../components/PressableScale';
+import SettingsPro from '../components/SettingsPro';
 import { AGE_NOTICE, CHIP_DISCLAIMER, PRIVACY_URL, SUPPORT_URL, TERMS_URL } from '../lib/config';
-import { usePro } from '../lib/pro';
-import { Difficulty, ROOM_THEMES, Speed } from '../lib/profile';
+import { Difficulty, Speed } from '../lib/profile';
 import { setPushConsent } from '../lib/push';
 import { useStore } from '../lib/store';
 import { colors, fonts } from '../theme';
@@ -43,7 +43,6 @@ function Seg<T extends string>({ options, value, onChange }: { options: { value:
 
 export default function Settings() {
   const store = useStore();
-  const pro = usePro();
   const p = store.profile;
   const [name, setName] = useState(p.nickname);
   const open = (url: string) => WebBrowser.openBrowserAsync(url).catch(() => {});
@@ -58,51 +57,7 @@ export default function Settings() {
         <Text style={styles.title}>Settings</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-        <Text style={styles.section}>Pro</Text>
-        {pro.isPro ? (
-          <Text style={styles.note}>2 Patti Pro is active. Thank you.</Text>
-        ) : (
-          <PressableScale onPress={() => router.push('/paywall')} accessibilityLabel="Get 2 Patti Pro">
-            <View style={[styles.row, { borderColor: colors.goldDark }]}>
-              <Text style={[styles.rowText, { color: colors.goldSoft }]}>Get 2 Patti Pro</Text>
-              <Ionicons name="chevron-forward" size={18} color={colors.goldSoft} />
-            </View>
-          </PressableScale>
-        )}
-        <Text style={styles.label}>Room lighting</Text>
-        <View style={styles.themes}>
-          {ROOM_THEMES.map(t => {
-            const locked = t.pro && !pro.isPro;
-            const on = store.theme === t.id;
-            return (
-              <PressableScale
-                key={t.id}
-                style={{ flex: 1 }}
-                onPress={() => (locked ? router.push('/paywall') : store.setTheme(t.id))}
-                accessibilityLabel={locked ? `${t.name}, Pro` : t.name}>
-                <View style={[styles.theme, on && !locked && styles.themeOn]}>
-                  <View style={[styles.swatch, { backgroundColor: t.swatch }]}>
-                    {locked && <Ionicons name="lock-closed" size={14} color={colors.ink} />}
-                  </View>
-                  <Text style={styles.themeText} numberOfLines={1} adjustsFontSizeToFit>
-                    {t.name}
-                  </Text>
-                </View>
-              </PressableScale>
-            );
-          })}
-        </View>
-        <PressableScale
-          onPress={async () => {
-            const ok = await pro.restore();
-            Alert.alert(ok ? 'Pro restored' : 'Nothing to restore', ok ? 'Welcome back to 2 Patti Pro.' : 'No earlier Pro purchase was found for this Apple ID.');
-          }}
-          accessibilityLabel="Restore Purchases">
-          <View style={styles.row}>
-            <Text style={styles.rowText}>Restore Purchases</Text>
-            <Ionicons name="refresh" size={18} color={colors.muted} />
-          </View>
-        </PressableScale>
+        <SettingsPro />
 
         <Text style={styles.section}>Player</Text>
         <TextInput

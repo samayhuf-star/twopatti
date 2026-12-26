@@ -1,0 +1,124 @@
+{
+  "project_info": {
+    "project_number": "1011294618467",
+    "project_id": "krosz-apps-android-2",
+    "storage_bucket": "krosz-apps-android-2.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:17436902721dae18cd0956",
+        "android_client_info": {
+          "package_name": "app.mahabharat.watch"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:f4a95264b7097505cd0956",
+        "android_client_info": {
+          "package_name": "com.krosz.ramayan"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:972950447d910c1ccd0956",
+        "android_client_info": {
+          "package_name": "com.momentum.abs45"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:031b7dc5fe3fdc6ecd0956",
+        "android_client_info": {
+          "package_name": "com.samay.menocompanion"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:d3201bd555b84914cd0956",
+        "android_client_info": {
+          "package_name": "com.samayvashsht.twopatti"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1011294618467:android:8402df5899d7b436cd0956",
+        "android_client_info": {
+          "package_name": "com.superapp.kidshomeworkoutbuddyteqc8"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDkuYMen3cidHd88_rGtouh3tsj7rjknjw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

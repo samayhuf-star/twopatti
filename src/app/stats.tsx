@@ -2,10 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Button } from '../components/Button';
 import { PressableScale } from '../components/PressableScale';
 import { ACHIEVEMENTS } from '../lib/achievements';
-import { usePro } from '../lib/pro';
+import { StatsUnlockButton, useStatsLocked } from '../components/StatsPro';
 import { useStore } from '../lib/store';
 import { colors, fonts, formatChips } from '../theme';
 
@@ -22,8 +21,7 @@ function Tile({ label, value, locked }: { label: string; value: string; locked: 
 /** Stats and achievements. Hands played and badges are free; the deeper numbers come with Pro. */
 export default function Stats() {
   const s = useStore();
-  const { isPro } = usePro();
-  const locked = !isPro;
+  const locked = useStatsLocked();
   const winRate = s.handsPlayed ? Math.round((s.wins / s.handsPlayed) * 100) : 0;
   const blindRate = s.wins ? Math.round((s.blindWins / s.wins) * 100) : 0;
   const progress: Record<string, [number, number]> = {
@@ -53,7 +51,7 @@ export default function Stats() {
           <Tile label="Best streak" value={String(s.bestStreak)} locked={locked} />
           <Tile label="Biggest pot" value={formatChips(s.biggestPot)} locked={locked} />
         </View>
-        {locked && <Button label="UNLOCK ADVANCED STATS" onPress={() => router.push('/paywall')} testID="stats-unlock" />}
+        <StatsUnlockButton locked={locked} />
 
         <Text style={styles.section}>Achievements</Text>
         {ACHIEVEMENTS.map(a => {
